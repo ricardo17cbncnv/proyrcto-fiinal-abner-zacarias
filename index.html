@@ -1,0 +1,573 @@
+!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Honda Civic World | 2000 - 2026</title>
+  
+  <!-- FontAwesome icons & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES Y ESTILOS GLOBALES
+       ========================================================================== */
+    :root {
+      --primary-red: #e60000;
+      --dark-bg: #0d0d0d;
+      --card-bg: #1a1a1a;
+      --text-light: #ffffff;
+      --text-gray: #a0a0a0;
+      --accent-gold: #ffc107;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--dark-bg);
+      color: var(--text-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* ==========================================================================
+       2. HEADER Y NAVEGACIÓN (RESPONSIVE DROPDOWN)
+       ========================================================================== */
+    header {
+      background: rgba(13, 13, 13, 0.95);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      border-bottom: 2px solid var(--primary-red);
+      backdrop-filter: blur(5px);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: var(--primary-red);
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-menu a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-menu a:hover {
+      color: var(--primary-red);
+    }
+
+    /* Menú Hamburgo para móvil */
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      font-size: 1.8rem;
+      color: var(--text-light);
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION
+       ========================================================================== */
+    .hero {
+      height: 80vh;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(13,13,13,1)), 
+                .hero p {
+    font-size: 1.2rem;
+    text-align: center;
+    max-width: 600px; /* Evita que las líneas se extiendan demasiado */
+    margin: 0 auto 2rem auto; /* Centra el bloque de texto y da espacio abajo hacia el botón */
+}
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 1rem;
+      margin-top: 60px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-gray);
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-red);
+      color: white;
+      padding: 0.8rem 2rem;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition);
+      text-transform: uppercase;
+    }
+
+    .btn-primary:hover {
+      background-color: #b30000;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(230, 0, 0, 0.4);
+    }
+
+    /* ==========================================================================
+       4. SECCIÓN DE MODELOS Y FILTROS
+       ========================================================================== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: var(--primary-red);
+      margin: 0.5rem auto 0;
+    }
+
+    /* Controles de Filtro */
+    .filter-controls {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--card-bg);
+      color: var(--text-light);
+      border: 1px solid #333;
+      padding: 0.6rem 1.5rem;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary-red);
+      border-color: var(--primary-red);
+    }
+
+    /* Grid de Vehículos */
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .model-card {
+      background: var(--card-bg);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #2a2a2a;
+      transition: var(--transition);
+    }
+
+    .model-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+      border-color: var(--primary-red);
+    }
+
+    .model-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .model-info {
+      padding: 1.5rem;
+    }
+
+    .model-badge {
+      display: inline-block;
+      background: var(--primary-red);
+      color: white;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .model-info h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .model-info p {
+      color: var(--text-gray);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ==========================================================================
+       5. SECCIÓN DE TESTIMONIOS / COMENTARIOS
+       ========================================================================== */
+    .comments-section {
+      background: #141414;
+      padding: 4rem 2rem;
+      border-top: 1px solid #222;
+    }
+
+    .comments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .comment-card {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 8px;
+      border-left: 4px solid var(--primary-red);
+      position: relative;
+    }
+
+    .comment-card i.quote {
+      font-size: 2rem;
+      color: #333;
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+    }
+
+    .stars {
+      color: var(--accent-gold);
+      margin-bottom: 1rem;
+    }
+
+    .comment-text {
+      font-style: italic;
+      color: #ddd;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .user-avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: var(--primary-red);
+    }
+
+    /* ==========================================================================
+       6. FOOTER Y RESPONSIVE MEDIA QUERIES
+       ========================================================================== */
+    footer {
+      background: #050505;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid #1a1a1a;
+      color: var(--text-gray);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+      }
+
+      .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 60px;
+        flex-direction: column;
+        background: rgba(13, 13, 13, 0.98);
+        width: 100%;
+        text-align: center;
+        padding: 2rem 0;
+        transition: var(--transition);
+        border-bottom: 2px solid var(--primary-red);
+      }
+
+      .nav-menu.active {
+        left: 0;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <header>
+    <nav class="navbar">
+      <div class="">Honda <span>Civic</span></div>
+      <div class="hamburger" id="hamburger">
+        <i class="fas fa-bars"></i>
+      </div>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#modelos">Modelos (2000-2026)</a></li>
+        <li><a href="#comentarios">Testimonios</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="inicio">
+    <h1>Leyenda en la Carretera</h1>
+    <p>Explora la evolución del Honda Civic desde el año 2000 hasta los modelos futuristas del 2026. Rendimiento EX, deportividad Si y la máxima ingeniería Mugen.</p>
+    <a href="#modelos" class="btn-primary">Ver Modelos</a>
+  </section>
+
+  <!-- CATÁLOGO DE MODELOS -->
+  <section class="container" id="modelos">
+    <h2 class="section-title">Nuestros Modelos</h2>
+    
+    <!-- Filtros -->
+    <div class="filter-controls">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="ex">Serie EX</button>
+      <button class="filter-btn" data-filter="si">Serie Si</button>
+      <button class="filter-btn" data-filter="mugen">Serie Mugen</button>
+    </div>
+
+    <!-- Grid de Carros -->
+    <div class="models-grid" id="models-grid">
+      
+      <!-- Card 1: EX -->
+      <div class="model-card" data-category="ex">
+        <img src="hondaa.jpg" alt="Civic EX 2005" class="model-img">
+        <div class="model-info">
+          <span class="model-badge">2000 - 2005</span>
+          <h3>Civic EX Coupe</h3>
+          <p>Motor VTEC confiable, excelente consumo de combustible y un diseño aerodinámico clásico de los 2000s.</p>
+        </div>
+      </div>
+
+      <!-- Card 2: Si -->
+      <div class="model-card" data-category="si">
+        <img src="hondaaa.jpg" alt="Civic Si 2012" class="model-img">
+        <div class="model-info">
+          <span class="model-badge">2006 - 2015</span>
+          <h3>Honda civic EX</h3>
+          <p>Transmisión manual de 6 velocidades, suspensión deportiva y el característico rugido de alto RPM.</p>
+        </div>
+      </div>
+
+      <!-- Card 3: Mugen -->
+      <div class="model-card" data-category="mugen">
+        <img src="hondaaaa.jpg" alt="Civic Mugen" class="model-img">
+        <div class="model-info">
+          <span class="model-badge">2008 - 2020</span>
+          <h3>Civic Mugen RR</h3>
+          <p>Edición limitada enfocada en pistas. Kit aerodinámico exclusivo de fibra de carbono y afinación de alto rendimiento.</p>
+        </div>
+      </div>
+
+      <!-- Card 4: EX 2022+ -->
+      <div class="model-card" data-category="ex">
+        <img src="hondaaaaa.jpg" alt="Civic EX Moderno" class="model-img">
+        <div class="model-info">
+          <span class="model-badge">2021 - 2024</span>
+          <h3>Civic EX Sedan</h3>
+          <p>Tecnología de punta, motor turboalimentado y acabados de lujo para el manejo diario moderno.</p>
+        </div>
+      </div>
+
+      <!-- Card 5: Si Next Gen -->
+      <div class="model-card" data-category="si">
+        <img src="hondaaaaaa.jpg" alt="Civic Si 2025" class="model-img">
+        <div class="model-info">
+          <span class="model-badge">2025 - 2026</span>
+          <h3>Civic Si type rr</h3>
+          <p>Diferencial de deslizamiento limitado (LSD), conectividad avanzada y chasis adaptado para máxima respuesta.</p>
+        </div>
+      </div>
+
+      <!-- Card 6: Mugen Concept -->
+      <div class="model-card" data-category="mugen">
+        <img src="hola.jpg" alt="Civic Mugen Vision 2026" class="model-img">
+        <div class="model-info">
+          <span class="model-badge">2026 Concept</span>
+          <h3>Mugen Vision 2026</h3>
+          <p>El futuro de la división de carreras de Honda. Aerodinámica activa y propulsión híbrida de alto torque.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CARPETA DE COMENTARIOS / TESTIMONIOS DE CLIENTES SATISFECHOS -->
+  <section class="comments-section" id="comentarios">
+    <div class="container" style="padding-top: 0; padding-bottom: 0;">
+      <h2 class="section-title">Comentarios de Clientes Satisfechos</h2>
+      
+      <div class="comments-grid">
+        
+        <!-- Comentario 1 -->
+        <div class="comment-card">
+          <i class="fas fa-quote-right quote"></i>
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="comment-text">"Compré un Civic Si del 2018 y la experiencia fue increíble. El auto responde al instante y el mantenimiento es mínimo. ¡100% satisfecho con Honda!"</p>
+          <div class="user-info">
+            <div class="user-avatar">CR</div>
+            <div>
+              <h4>Carlos Rodríguez</h4>
+              <small style="color: var(--text-gray)">Dueño de Civic Si</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comentario 2 -->
+        <div class="comment-card">
+          <i class="fas fa-quote-right quote"></i>
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="comment-text">"Mi primer carro fue un EX del 2004 y ahora tengo el modelo 2024. La evolución en seguridad y rendimiento es impresionante. No cambio de marca por nada."</p>
+          <div class="user-info">
+            <div class="user-avatar">AM</div>
+            <div>
+              <h4>Ana Martínez</h4>
+              <small style="color: var(--text-gray)">Dueña de Civic EX</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comentario 3 -->
+        <div class="comment-card">
+          <i class="fas fa-quote-right quote"></i>
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="comment-text">"Conseguir piezas y accesorios de la edición Mugen a través de esta plataforma fue facilísimo. Un sueño hecho realidad para los fanáticos del tuning."</p>
+          <div class="user-info">
+            <div class="user-avatar">SL</div>
+            <div>
+              <h4>Santiago López</h4>
+              <small style="color: var(--text-gray)">Entusiasta Mugen</small>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Honda Civic Enthusiasts Club. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- JAVASCRIPT INTERACTIVO -->
+  <script>
+    // 1. Menú desplegable para dispositivos móviles
+    const hamburger = id = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    // Cierra el menú al hacer clic en un enlace
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+      });
+    });
+
+    // 2. Lógica de Filtrado de Modelos (EX, Si, Mugen)
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const modelCards = document.querySelectorAll('.model-card');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // Remover clase activa de todos los botones
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        // Agregar clase activa al botón presionado
+        button.classList.add('active');
+
+        const filterValue = button.getAttribute('data-filter');
+
+        modelCards.forEach(card => {
+          if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
